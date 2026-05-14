@@ -1,0 +1,45 @@
+int LED[4] = {43, 44, 45, 46};
+int BUTTON[4] = {38, 39, 40, 41};
+
+bool lastButton[4] = {1, 1, 1, 1};
+byte ledState[4] = {LOW, LOW, LOW, LOW};
+
+void setup() {
+  for (int i = 0; i < 4; i++) {
+    pinMode(LED[i], OUTPUT);
+    pinMode(BUTTON[i], INPUT);
+  }
+}
+
+void loop() {
+
+  /*
+  digitalWrite(LED[0], HIGH); 
+  delay(1000); 
+  digitalWrite(LED[0], LOW);
+  digitalWrite(LED[1], HIGH); 
+  delay(1000); 
+  digitalWrite(LED[1], LOW);
+  digitalWrite(LED[2], HIGH); 
+  delay(1000); 
+  digitalWrite(LED[2], LOW);
+  digitalWrite(LED[3], HIGH); 
+  delay(1000); 
+  digitalWrite(LED[3], LOW); */
+  
+
+  for (int i = 0; i < 4; i++) {
+
+    int currentButton = digitalRead(BUTTON[i]);
+
+    if (lastButton[i] == LOW && currentButton == HIGH) {
+
+      ledState[i] = !ledState[i];
+      digitalWrite(LED[i], ledState[i]);
+
+      delay(300);
+    }
+
+    lastButton[i] = currentButton;
+  }
+}
